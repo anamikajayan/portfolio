@@ -1,0 +1,67 @@
+// Find the button
+
+const themeToggle = document.querySelector("#theme-toggle");
+
+// Listen for click
+
+themeToggle.addEventListener("click", () => {
+
+    // Toggle dark mode
+
+    document.body.classList.toggle("dark");
+
+    // Change icon
+
+    const isDark = document.body.classList.contains("dark");
+
+    themeToggle.textContent = isDark ? "☀️" : "🌙";
+
+});
+
+
+
+const toTop = document.querySelector(".to-top");
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 300) {
+        toTop.classList.add("show");
+    } else {
+        toTop.classList.remove("show");
+    }
+
+});
+
+toTop.addEventListener("click", () => {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+// Scroll Reveal
+
+const revealItems = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach((entry) => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("is-visible");
+
+            observer.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+revealItems.forEach((item) => {
+    observer.observe(item);
+});
